@@ -2,6 +2,38 @@
 
 Java 17, Spring Boot, PostgreSQL 16을 사용합니다.
 
+## 인증 패키지 구조
+
+```text
+auth/
+├── signup/
+│   ├── controller/SignupController.java
+│   ├── service/SignupService.java
+│   └── dto/                       회원가입 요청, 이메일 중복 확인 응답
+├── login/
+│   ├── controller/LoginController.java
+│   ├── service/LoginService.java
+│   └── dto/request/LoginRequestDTO.java
+├── refreshtoken/
+│   ├── controller/RefreshTokenController.java
+│   ├── service/                   RefreshTokenService, JwtService
+│   ├── dto/                       갱신 요청, 토큰 응답
+│   ├── entity/RefreshTokenEntity.java
+│   └── repository/RefreshTokenRepository.java
+└── common/
+    ├── controller/AccountController.java
+    ├── service/AccountService.java
+    ├── dto/                       계정 조회 응답 등 공통 DTO
+    ├── entity/UserEntity.java
+    ├── repository/UserRepository.java
+    └── security/                  인증 필터, 보안·비밀번호 설정
+```
+
+회원가입과 이메일 중복 확인은 `signup`, 로그인은 `login`,
+토큰 발급·갱신·로그아웃은 `refreshtoken`에서 관리합니다.
+계정 조회·삭제와 공유 사용자 모델은 `common`에서 관리합니다.
+API 경로는 기존 `/api/auth` 아래의 경로를 유지합니다.
+
 ## 환경 설정
 
 백엔드 디렉터리에서 `.env.example`을 `.env`로 복사합니다.
